@@ -18,75 +18,68 @@ nav a{margin-right:1rem}
 </style></head><body>
 <nav><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="support.html">Support</a></nav>
 <h1>Privacy policy</h1>
-<p class="meta">LiveComps. Effective November 23, 2026.</p>
+<p class="meta">LiveComps. Effective December 28, 2026.</p>
 
-<div class="short"><p><strong>The short version.</strong> LiveComps has no accounts, no ads and no tracking. When you capture a card, the picture goes over an encrypted connection to the LiveComps server, which passes it to Anthropic's Claude AI to read the card. We do not save or log the picture. The server keeps only a daily count of reads, tied to a random install code and your network address, so it can apply the free limit. Your scan log, settings and any optional price keys stay on your iPhone. You can erase everything the app stores from Settings with one button.</p></div>
+<div class="short"><p><strong>The short version.</strong> LiveComps has no accounts, no ads and no tracking. Your collection, scan log and settings stay on your iPhone. When you capture a card, the picture goes to the LiveComps server, which has an AI service read the card name and number. The app then asks the LiveComps price server for that card's prices, and for cards in your collection it sends only the card and its condition, which the price server does not link to you. You can erase everything the app stores from the Account tab with one button.</p></div>
 
 <h2>Who we are</h2>
 <p>LiveComps ("the app", "we") is made by Scheiber Intelligence, LLC. You can reach us at mark.scheiber@scheiberintelligence.com.</p>
 
 <h2>What the app stores on your iPhone</h2>
 <ul>
-<li><strong>Optional keys.</strong> If you add a Poketrace or PokemonPriceTracker key, it is stored in the iOS Keychain on your device. It is never written into the app's files and we never receive it.</li>
-<li><strong>Install code.</strong> The first time you read a card, the app makes a random code and keeps it in the Keychain. It is not linked to your name, Apple ID or contacts. It lets the server count your free daily reads. Erase all my data leaves this code in place, so erasing cannot reset your free reads. It is removed when you delete the app and iOS clears its Keychain items.</li>
+<li><strong>A random install code.</strong> The app makes a random code the first time it opens and keeps it in the iOS Keychain. It is not linked to your name, Apple ID, phone number or any account. We use it only to count your daily card reads.</li>
 <li><strong>Your scan log.</strong> Each card you look up is saved on your device with its name, set, number, Near Mint price and the time. You can delete entries in the app.</li>
-<li><strong>Your collection.</strong> If you tap Add to collection, the card, its condition, how many you own, the price you say you paid, and the card's prices at that moment are saved on your device. They are never sent to us. You can edit or delete them in the app.</li>
-<li><strong>Settings and counters.</strong> Things like your age group, whether you accepted the data notice, and how many requests a price service says you have left today.</li>
+<li><strong>Your collection.</strong> The cards you add, the condition you choose, what you paid, and saved price points that build your price charts. Your collection is saved on your device. To keep its price history current, each card and its condition are also sent to the price server, as described below.</li>
+<li><strong>Your age group.</strong> On first launch you enter a date of birth. Only the resulting age group (under 13, 13 to 17, or 18 and over) is saved, on your device. The birthday itself is not saved or sent anywhere.</li>
+<li><strong>Settings and counters.</strong> Things like whether you accepted the data notice and how many free reads you have left today.</li>
 <li><strong>Website data from the in-app browser.</strong> The app opens Whatnot in a web view. Like any browser, iOS stores cookies and sign-in data for that site on your device. We do not read your Whatnot password or messages.</li>
-<li><strong>Pictures.</strong> The app keeps the most recent video frame from the stream in memory so it is ready when you tap Capture. Frames are not saved and not sent anywhere unless you tap Capture. A photo taken with Camera scan is also held in memory only and is not saved to your Photos library.</li>
+<li><strong>Pictures.</strong> The app keeps the most recent video frame from the stream in memory so it is ready when you tap Capture. Frames are not saved and not sent anywhere unless you tap Capture. A photo taken with Identify a card is also held in memory only and is not saved to your Photos library.</li>
 </ul>
 
-<h2>What the LiveComps server receives</h2>
-<p>When you capture a card or take a card photo, the app sends one reduced-size picture to the LiveComps server, which runs on Cloudflare. The server uses it for one thing: it asks Anthropic's Claude AI to read the card name, set, number and finish, and sends that answer back to your phone.</p>
-<ul>
-<li><strong>The picture</strong> is held in memory while the request runs. We do not save it, log it, or use it to train anything. Request logging is turned off on the server.</li>
-<li><strong>Your install code and network address.</strong> The server counts reads per install code and per network address, for the free limit and to prevent abuse. These counts are deleted automatically after about a day and a half. We do not keep a history of your reads.</li>
-<li><strong>Subscription proof.</strong> If you subscribe, the app sends Apple's signed receipt for your subscription so the server can confirm it is active and give you the higher daily limit. The server checks Apple's signature. We do not store it, and we do not receive your name, Apple ID or payment details. Apple handles the payment.</li>
-<li><strong>Cloudflare</strong> processes requests as our hosting provider and sees your network address as part of any internet request.</li>
-</ul>
 <h2>What is sent to other companies, and when</h2>
-<p>The app sends data only when you tap Capture, Look up price or Take photo, and only to the services below.</p>
+<p>The app sends data only when you capture a card, look one up, identify a card with the camera, browse sets, open a card's details, add a card to your collection or open your collection, or when the app checks how many card reads you have left, and only to the services below. You do not need to create an account or enter any keys.</p>
 <table>
 <tr><th>Service</th><th>What is sent</th><th>Why</th></tr>
-<tr><td>LiveComps server (Cloudflare), livecomps-api.scheiberintelligence.com</td><td>One reduced-size picture of the card, your install code, and Apple's subscription proof if you subscribe.</td><td>To read the card with AI and apply your daily limit.</td></tr>
-<tr><td>Anthropic (Claude), api.anthropic.com</td><td>The same picture, passed on by our server using our account, plus our instructions.</td><td>To read the card name, set, number and finish.</td></tr>
-<tr><td>Poketrace, api.poketrace.com</td><td>Card name, number, set, finish and language, using your optional Poketrace key, plus your IP address as part of any internet request.</td><td>To get prices.</td></tr>
-<tr><td>PokemonPriceTracker, pokemonpricetracker.com</td><td>Card name and language, using your optional key, plus your IP address.</td><td>To get prices when Poketrace is at its daily limit.</td></tr>
-<tr><td>Pokemon TCG API (pokemontcg.io) and TCGdex (tcgdex.net)</td><td>Card name, number and set, plus your IP address. No key.</td><td>Free backup price sources.</td></tr>
-<tr><td>Image servers (for example images.pokemontcg.io, assets.tcgdex.net, tcgplayer-cdn.tcgplayer.com)</td><td>Your device downloads the card picture, which reveals your IP address.</td><td>To show the matching card.</td></tr>
+<tr><td>LiveComps card reading server (livecomps-api.scheiberintelligence.com, on Cloudflare)</td><td>A reduced-size picture of the card (sometimes with a close-up of the card number area), the random install code, Apple's signed proof of your subscription if you have one, and your IP address as part of any internet request.</td><td>To count your daily reads, confirm a subscription and pass the picture to the AI service. The picture is not saved or logged. Read counts are kept by install code and by IP address, to apply the daily limits and prevent abuse, and are deleted after about a day and a half. The subscription proof is checked and not stored.</td></tr>
+<tr><td>Anthropic (Claude), api.anthropic.com</td><td>The same pictures and our instructions, sent from the LiveComps server, not from your phone. Your phone does not talk to Anthropic directly.</td><td>To read the card name, set, number and finish.</td></tr>
+<tr><td>LiveComps price server (on Cloudflare)</td><td>A card ID such as base1-4, sometimes a finish or condition, the random install code, and your IP address as part of any internet request.</td><td>To get stored prices, graded prices, a 12 month price history and the PSA population report for that card.</td></tr>
+<tr><td>Pokemon TCG API (pokemontcg.io) and TCGdex (tcgdex.net)</td><td>Card name, number and set, plus your IP address. No key.</td><td>To find the card and as backup price sources.</td></tr>
+<tr><td>Card picture servers (LiveComps' own storage at cards.scheiberintelligence.com on Cloudflare, and for cards we do not hold, images.pokemontcg.io or assets.tcgdex.net)</td><td>Your device downloads the card picture, which reveals your IP address to that server.</td><td>To show the matching card.</td></tr>
+<tr><td>eBay</td><td>A button on the details sheet opens eBay's public sold listings in an in-app web page. eBay receives the search words in the web address and your IP address, and its own privacy policy applies to that page.</td><td>So you can compare with recent sales.</td></tr>
 <tr><td>Whatnot</td><td>Whatever you do in the in-app browser goes to Whatnot, as in any browser.</td><td>So you can watch streams.</td></tr>
+<tr><td>Apple</td><td>If you subscribe to LiveComps Plus, Apple handles the purchase under your Apple ID. We do not receive your payment details.</td><td>Subscription billing.</td></tr>
 </table>
-<p>Each company handles the data under its own terms and privacy policy. For reference, Anthropic states that for its API it automatically deletes inputs and outputs from its backend within 30 days, with exceptions such as legal requirements and policy enforcement. See <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-commercial-api-data">Anthropic's data retention page</a>. Pictures you send through LiveComps reach Anthropic under our account, so that retention applies to them.</p>
 
-<h2>AI and accuracy</h2>
-<p>Card reading is done by an AI model (Claude, by Anthropic). The server asks it only to identify a trading card in the picture and return the card details. It can make mistakes, so check every match yourself. Do not point the camera at people or anything other than a card.</p>
+<h3>What the price server keeps</h3>
+<p>The price server keeps card prices, price history and PSA population reports, which are public market data and are not tied to you. It also keeps a note of when each card ID was last requested, and a list of the cards and conditions that people have added to a collection, so it can keep their price history up to date. That list has no install code, IP address or any other link to a person. The server checks that the install code has the right format and does not store it. It does not save your IP address in its database.</p>
+<p>The price server gets its data from Poketrace using LiveComps' own account, in a bulk update twice a day and when a card's history is first opened. Poketrace receives card names and numbers from our server, not from your phone, and does not receive your IP address or install code.</p>
+<p>Each company handles data under its own terms and privacy policy. For reference, Anthropic states that for its API it automatically deletes inputs and outputs from its backend within 30 days, with exceptions such as legal requirements and policy enforcement. See <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-commercial-api-data">Anthropic's data retention page</a>.</p>
 
 <h2>What we do not do</h2>
 <ul>
-<li>We do not save or log your pictures, and we do not receive your scan log, searches or optional price keys.</li>
 <li>We do not sell or share your data, show ads, or track you across other apps or websites.</li>
+<li>We do not keep the pictures you capture.</li>
 <li>We do not include analytics or advertising code in the app.</li>
+<li>We do not ask for your name, email, phone number or an account.</li>
 </ul>
 <p>Apple may provide us with crash reports and usage statistics if you have chosen to share them in your iPhone settings. Those reports are anonymous and are handled by Apple.</p>
 
 <h2>Your choices and how to delete your data</h2>
 <ul>
-<li><strong>Erase everything.</strong> Open Settings in the app, then Your data, then Erase all my data. This removes your saved keys, scan log, collection, settings and the Whatnot website data stored by the app, and takes you back to the first-time setup.</li>
-<li><strong>Delete scan log entries.</strong> Open Scan log and swipe left on a card to delete it.</li>
-<li><strong>Replace or remove a key.</strong> Open Settings and paste a new key, or use Erase all my data to remove all keys.</li>
-<li><strong>Data on our server.</strong> We keep no pictures and no account, so there is nothing to delete beyond the short-lived counts described above.</li>
-<li><strong>Before you delete the app.</strong> iOS can keep Keychain items after an app is deleted. Use Erase all my data first, then delete the app. The install code is also removed when iOS clears the app's Keychain items.</li>
-<li><strong>Data held by other companies.</strong> To end access, delete or regenerate your key in your account with that company. To ask about data they hold, contact them. Anthropic's retention is described above.</li>
+<li><strong>Erase everything.</strong> Open the Account tab in the app, then Your data, then Erase all my data. This removes your scan log, collection, settings and the Whatnot website data stored by the app, and takes you back to the first-time setup. The random install code stays so the daily free reads cannot be reset.</li>
+<li><strong>Delete scan log entries or collection cards.</strong> Swipe left on an entry to delete it.</li>
+<li><strong>Collected card list on the price server.</strong> Because it contains no install code or other link to you, we cannot tell which cards are yours and cannot remove them individually.</li>
+<li><strong>Data held by other companies.</strong> To ask about data they hold, contact them. Anthropic's retention is described above.</li>
 </ul>
 
 <h2>Children</h2>
-<p>LiveComps is for people 13 and older, and its livestream scanner is only for people 18 and older. When you first open the app, it asks for your date of birth to decide which features you can use. We do not save or send your birthday. Only your age group (under 13, 13 to 17, or 18 and over) is saved, on your iPhone, and Erase all my data removes it. If you enter an age under 13, the app stops and does not collect card pictures or keys. We do not knowingly collect personal information from children under 13, and we comply with the Children's Online Privacy Protection Act (COPPA). People 13 to 17 can read cards with AI, which only identifies the card in the picture. We do not collect their name, contact details or location, and we do not use anyone's pictures for advertising or profiling. If you believe a child under 13 has used the app, contact us and we will help.</p>
+<p>LiveComps is for people 13 and older. If you enter a date of birth that makes you under 13, the app does not let you use it. The livestream scanner is for ages 18 and up. We do not knowingly collect personal information from children under 13, and we comply with the Children's Online Privacy Protection Act (COPPA). People 13 to 17 can read cards with AI, which only identifies the card in the picture. We do not collect their name, contact details or location, and we do not use anyone's pictures for advertising or profiling. If you believe a child under 13 has used the app, contact us and we will help.</p>
 
 <h2>Security</h2>
-<p>All connections from the app use HTTPS, and your optional keys and install code are kept in the iOS Keychain. The server limits how many reads each install and network can make per day. No system is perfectly secure, so keep your device locked and treat your keys like passwords. If you think a key has been exposed, regenerate it with the provider.</p>
+<p>All connections from the app use HTTPS, and the install code is kept in the iOS Keychain. No system is perfectly secure, so keep your device locked.</p>
 
 <h2>Your rights</h2>
-<p>Because we do not keep your pictures or any account, there is almost nothing for us to access, correct or delete on our side. If you live somewhere with privacy rights, such as California or the European Economic Area, you can still contact us at mark.scheiber@scheiberintelligence.com with a request and we will respond.</p>
+<p>We do not collect your name or any account information, so there is little for us to access, correct or delete on our side. If you live somewhere with privacy rights, such as California or the European Economic Area, you can still contact us at mark.scheiber@scheiberintelligence.com with a request and we will respond.</p>
 
 <h2>Changes</h2>
 <p>If we change how the app handles data, we will update this page and its date, and we will ask for your agreement again in the app if the change affects where your data goes.</p>
